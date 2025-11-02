@@ -89,6 +89,12 @@ function prevMonth() {
   }
 }
 
+function selectDay(day: Day) {
+  emits("selectDay", day);
+  days.value.forEach((d) => (d.isToday = false));
+  day.isToday = true;
+}
+
 watch(
   currentMonth,
   () => {
@@ -114,7 +120,7 @@ watch(
         v-for="(day, index) in days"
         :key="index"
         :day="day"
-        @click="(day: Day) => $emit('selectDay', day)"
+        @click="selectDay"
       />
     </ul>
   </div>

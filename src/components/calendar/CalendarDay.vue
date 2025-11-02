@@ -5,9 +5,10 @@ type Props = {
   day: Day;
 };
 defineProps<Props>();
-defineEmits<{
+const emits = defineEmits<{
   (e: "click", day: Day): Day;
 }>();
+
 </script>
 
 <template>

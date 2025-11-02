@@ -7,7 +7,7 @@ import Calendar from "./components/calendar/Calendar.vue";
 const lang = ref<Lang>("en");
 
 function selectDay(day: Day) {
-  console.log(day.date);
+  console.log(day)
   return day;
 }
 </script>
@@ -15,7 +15,7 @@ function selectDay(day: Day) {
 <template>
   <div class="min-h-screen w-full flex flex-col items-center justify-center">
     <label class="flex flex-col gap-2">
-      <span>Выберите язык</span>
+      <span>{{ lang === "en" ? "Select language" : "Выберите язык" }}</span>
       <select v-model="lang" class="border border-gray-400 rounded p-2 mb-5">
         <option selected disabled>Выберите язык</option>
         <option value="en">EN</option>
